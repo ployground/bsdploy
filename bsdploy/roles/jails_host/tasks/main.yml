@@ -6,9 +6,9 @@
     line: 'ListenAddress {{ ploy_jail_host_sshd_listenaddress }}'
   notify: restart sshd
 
-- { include: ntpd.yml, tags: ntpd }
-- { include: obsolete-ipf.yml, tags: pf }
-- { include: pf.yml, tags: pf }
+- { import_tasks: ntpd.yml, tags: ntpd }
+- { import_tasks: obsolete-ipf.yml, tags: pf }
+- { import_tasks: pf.yml, tags: pf }
 
 - name: Setup cloned interfaces
   sysrc:
