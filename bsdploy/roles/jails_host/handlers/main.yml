@@ -12,4 +12,4 @@
 - name: reload sysctl
   raw: service sysctl reload
   register: command_result
-  failed_when: "command_result.stderr"
+  failed_when: command_result.stderr | length > 0
