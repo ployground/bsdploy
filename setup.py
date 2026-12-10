@@ -9,7 +9,7 @@ version = "3.0.0"
 
 install_requires = [
     'ansible;python_version>="3.10"',
-    'backports.lzma',
+    'backports.lzma;python_version<"3"',
     'PyYAML',
     'jinja2',
     'setuptools',
